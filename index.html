@@ -18,7 +18,12 @@
 <meta property="og:url" content="https://1firstdoctor.github.io/">
 <meta property="og:title" content="이천 우리한의원 | 초음파 약침 · 추나 · 공진단">
 <meta property="og:description" content="경기도 이천시 창전동, 경희대 한의학과 고현종 원장 14년째 직접 진료. 초음파로 정확히 보고 손끝으로 치료합니다. 진료 문의 031-638-2432.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://1firstdoctor.github.io/director.jpg">
+<meta property="og:image:alt" content="이천 우리한의원 고현종 원장 침 치료 모습">
+<meta property="og:image:width" content="945">
+<meta property="og:image:height" content="1126">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://1firstdoctor.github.io/director.jpg">
 <meta name="twitter:title" content="이천 우리한의원 | 초음파 약침 · 추나 · 공진단">
 <meta name="twitter:description" content="경기도 이천시 창전동, 경희대 한의학과 고현종 원장 14년째 직접 진료. 초음파로 정확히 보고 손끝으로 치료합니다.">
 <!-- Structured data -->
@@ -106,6 +111,36 @@
   .hero {
     padding: 36px 0 28px;
     border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: center;
+  }
+  @media (min-width: 720px) {
+    .hero {
+      grid-template-columns: 1.35fr 0.9fr;
+    }
+  }
+  .hero-photo {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .hero-photo-cap {
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--border);
   }
   .badges {
     display: flex;
@@ -410,16 +445,22 @@
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="badges">
-      <span class="badge">1996년 개원 · 현 원장님 14년째 진료</span>
-      <span class="badge badge-gold">초음파 가이드 약침 · 숙련 추나·침</span>
+    <div class="hero-copy">
+      <div class="badges">
+        <span class="badge">1996년 개원 · 현 원장님 14년째 진료</span>
+        <span class="badge badge-gold">초음파 가이드 약침 · 숙련 추나·침</span>
+      </div>
+      <h1>이천 우리한의원<br>초음파로 정확히 보고, 14년 손끝으로 치료합니다</h1>
+      <p class="hero-sub">이천 창전동에서 오래 자리 지켜온 우리한의원은 경희대 한의학과 고현종 원장이 14년째 직접 진료하며, 초음파 기기를 보면서 치료 부위에 약침을 놓고 숙련된 추나·침 치료로 빠른 회복을 돕습니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://m.place.naver.com/hospital/13233815/home">네이버 예약하기</a>
+        <a class="btn btn-outline" href="tel:0316382432">전화 · 031-638-2432</a>
+        <a class="btn btn-outline" href="https://blog.naver.com/1firstdoctor">원장님 블로그</a>
+      </div>
     </div>
-    <h1>이천 우리한의원<br>초음파로 정확히 보고, 14년 손끝으로 치료합니다</h1>
-    <p class="hero-sub">이천 창전동에서 오래 자리 지켜온 우리한의원은 경희대 한의학과 고현종 원장이 14년째 직접 진료하며, 초음파 기기를 보면서 치료 부위에 약침을 놓고 숙련된 추나·침 치료로 빠른 회복을 돕습니다.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="https://m.place.naver.com/hospital/13233815/home">네이버 예약하기</a>
-      <a class="btn btn-outline" href="tel:0316382432">전화 · 031-638-2432</a>
-      <a class="btn btn-outline" href="https://blog.naver.com/1firstdoctor">원장님 블로그</a>
+    <div class="hero-photo">
+      <img src="director.jpg" alt="이천 우리한의원 고현종 원장 침 치료 모습">
+      <div class="hero-photo-cap">경희대 한의학과 고현종 원장 · 14년째 직접 진료</div>
     </div>
   </header>
 
