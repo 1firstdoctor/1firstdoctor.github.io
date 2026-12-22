@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF7EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="일본어 카드">
+<meta name="description" content="일본어 기초 단어 카드 24장. 카드를 누르거나 카드의 QR 코드를 찍으면 그 단어의 일본어 발음을 바로 들을 수 있어요.">
+<title>일본어 기초 단어 카드 · 발음 듣기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF7EC'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%94%8A%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#FBF7EC;
+  --panel:#FFFDF7;
+  --ink:#3F352C;
+  --furi:#8E7D6B;
+  --mean:#45372B;
+  --pron:#9E9283;
+  --line:#E6DBC7;
+  --muted:#A79B8B;
+  --jp:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  --kr:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--kr)}
+body{min-height:100dvh;background:
+  radial-gradient(circle at 12% 6%, rgba(240,194,154,.22), transparent 32%),
+  radial-gradient(circle at 88% 4%, rgba(169,199,232,.20), transparent 30%),
+  radial-gradient(circle at 50% 100%, rgba(166,205,176,.16), transparent 36%),
+  var(--bg)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;padding:0}
+a{color:inherit}
+
+/* ============== 전체 목록 (그리드) ============== */
+#gridView{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.listHead{max-width:880px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 18px 6px;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#B8743A;background:#FCEEDD;border:1.5px solid #F0C29A;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+.listHead h1{font-size:22px;font-weight:900;letter-spacing:-.02em;margin:0 0 5px}
+.listHead p{font-size:13.5px;color:var(--furi);margin:0;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:880px;margin:0 auto;padding:14px 14px 8px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr);gap:14px;padding:16px 18px 8px}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(4,1fr)}}
+.mini{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;
+  background:var(--panel);border:2px solid var(--border);border-radius:20px;
+  padding:30px 8px 12px;box-shadow:0 3px 10px rgba(96,74,42,.06);
+  transition:transform .12s ease, box-shadow .12s ease;overflow:hidden}
+.mini:active{transform:scale(.965)}
+.mini .mBadge{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;
+  background:var(--main);color:#fff;font-size:11.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.mini .mCat{position:absolute;top:14px;left:40px;font-size:11px;font-weight:700;color:var(--deep)}
+.mini .mPlay{position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;
+  background:var(--soft);border:1.5px solid var(--border);font-size:11px;
+  display:flex;align-items:center;justify-content:center}
+.mini img{width:100%;height:74px;object-fit:contain;display:block;margin-top:2px}
+.mini .mFuri{font-family:var(--jp);font-size:11.5px;font-weight:500;color:var(--furi);min-height:17px;margin-top:4px;letter-spacing:.04em}
+.mini .mWord{font-family:var(--jp);font-size:24px;font-weight:900;line-height:1.15;color:var(--ink);margin-top:1px;text-align:center}
+.mini .mWord.long{font-size:19px}
+.mini .mMean{font-size:13.5px;font-weight:700;color:var(--mean);margin-top:2px;text-align:center}
+.mini .mPron{font-size:10.5px;color:var(--pron);margin-top:1px}
+.foot{text-align:center;font-size:11.5px;color:var(--muted);padding:14px 16px 4px;line-height:1.6}
+
+/* ============== 카드 1장 (싱글 뷰) ============== */
+#cardView{display:flex;flex-direction:column;height:100dvh;max-width:520px;margin:0 auto;
+  padding:calc(8px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px;flex:0 0 auto}
+.chip{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:14px;font-weight:800;
+  color:#756553;background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px}
+.chip:active{transform:scale(.96)}
+.counter{font-size:14px;font-weight:700;color:var(--furi);font-variant-numeric:tabular-nums}
+.counter b{font-size:18px;font-weight:900;color:var(--deep)}
+
+.card{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;background:var(--panel);border:2.5px solid var(--border);border-radius:26px;
+  padding:14px 14px 16px;box-shadow:0 8px 24px rgba(96,74,42,.08);overflow:hidden;
+  touch-action:pan-y}
+.cardTop{position:absolute;top:12px;left:14px;display:flex;align-items:center;gap:7px}
+.badge{width:30px;height:30px;border-radius:50%;background:var(--main);color:#fff;font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.cat{font-size:13px;font-weight:700;color:var(--deep)}
+.illo{flex:1 1 40%;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:30px 4px 2px}
+.illo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;
+  filter:drop-shadow(0 3px 5px rgba(96,74,42,.06))}
+.furi{font-family:var(--jp);font-size:clamp(17px,4.8vw,21px);font-weight:500;color:var(--furi);
+  letter-spacing:.08em;min-height:1.45em;line-height:1.3;margin-top:4px;text-align:center}
+.word{font-family:var(--jp);font-weight:900;color:var(--ink);line-height:1.12;letter-spacing:.01em;
+  white-space:nowrap;display:inline-block;text-align:center}
+.meaning{font-size:clamp(19px,5.4vw,24px);font-weight:800;color:var(--mean);margin-top:6px;text-align:center;letter-spacing:-.01em}
+.pron{font-size:clamp(13px,3.7vw,15.5px);color:var(--pron);margin-top:3px;text-align:center}
+
+.controls{flex:0 0 auto;display:flex;flex-direction:column;gap:9px;padding-top:10px}
+.btnPlay{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:62px;
+  border-radius:20px;background:var(--deep);color:#fff;font-size:21px;font-weight:800;letter-spacing:.01em;
+  box-shadow:0 4px 0 rgba(63,53,44,.14);transition:transform .08s ease, filter .12s ease}
+.btnPlay:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(63,53,44,.14)}
+.btnPlay .bIco,.btnSlow .bIco{font-size:1.08em;line-height:1}
+.btnPlay.playing{filter:brightness(1.06)}
+.btnPlay.playing .bIco{animation:ring .55s ease-in-out infinite alternate}
+.btnSlow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border-radius:18px;
+  background:var(--panel);border:2px solid var(--border);color:var(--deep);font-size:17px;font-weight:800}
+.btnSlow:active{transform:scale(.985)}
+.btnSlow.playing{background:var(--soft)}
+.btnSlow.playing .bIco{animation:ring .55s ease-in-out infinite alternate}
+@keyframes ring{from{transform:scale(1)}to{transform:scale(1.22)}}
+.btnPlay.nudge{animation:nudge 1.15s ease-in-out 2}
+@keyframes nudge{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.navRow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.btnNav{height:50px;border-radius:16px;background:transparent;border:1.5px solid var(--line);
+  color:#6E6050;font-size:16px;font-weight:800}
+.btnNav:active{transform:scale(.985);background:rgba(63,53,44,.04)}
+.btnNav:disabled{opacity:.32;cursor:default}
+.tip{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5;margin:0;padding-top:1px}
+@media(max-height:600px){
+  .btnPlay{height:54px;font-size:19px}
+  .btnSlow{height:46px;font-size:15.5px}
+  .btnNav{height:44px;font-size:15px}
+  .controls{gap:7px;padding-top:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 전체 목록 ============ -->
+<div id="gridView" hidden>
+  <header class="listHead">
+    <div class="kicker">🔊 일본어 기초 단어 · 24장</div>
+    <h1>카드를 누르면 발음을 들려줘요</h1>
+    <p>종이 카드의 QR 코드를 휴대폰 카메라로 찍어도 바로 열려요.</p>
+  </header>
+  <main class="grid" id="grid" aria-label="일본어 단어 카드 24장"></main>
+  <p class="foot">일본어 기초 단어 카드 24 · 서유진 말하기 독서 교육원</p>
+</div>
+
+<!-- ============ 카드 1장 ============ -->
+<div id="cardView" hidden>
+  <header class="topbar">
+    <a class="chip" id="listLink" href="./" aria-label="전체 목록 보기">☰ 전체 목록</a>
+    <div class="counter"><b id="curNum">01</b> / 24</div>
+  </header>
+
+  <main class="card" id="card" aria-live="polite">
+    <div class="cardTop">
+      <span class="badge" id="badge">01</span>
+      <span class="cat" id="catLabel">명사</span>
+    </div>
+    <div class="illo"><img id="illo" alt="" decoding="async"></div>
+    <div class="furi" id="furi">がっこう</div>
+    <div class="word" id="word">学校</div>
+    <div class="meaning" id="meaning">학교</div>
+    <div class="pron" id="pron">갓코오</div>
+  </main>
+
+  <div class="controls">
+    <button class="btnPlay" id="playBtn" type="button" aria-label="발음 듣기">
+      <span class="bIco">🔊</span><span id="playTxt">발음 듣기</span>
+    </button>
+    <button class="btnSlow" id="slowBtn" type="button" aria-label="천천히 발음 듣기 (0.75배속)">
+      <span class="bIco">🐢</span><span>천천히 (0.75x)</span>
+    </button>
+    <div class="navRow">
+      <button class="btnNav" id="prevBtn" type="button">← 이전 카드</button>
+      <button class="btnNav" id="nextBtn" type="button">다음 카드 →</button>
+    </div>
+    <p class="tip">무음 모드면 소리가 나지 않아요 · 넘기면 다음 단어도 바로 재생돼요</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATS = {
+    noun:  {label:"명사",   main:"#E3A46C", deep:"#B8743A", border:"#F0C29A", soft:"#FBEFE2"},
+    verb:  {label:"동사",   main:"#7FAE8B", deep:"#4F8760", border:"#A6CDB0", soft:"#E9F3EC"},
+    adj:   {label:"형용사", main:"#7EA8D6", deep:"#4D7DB0", border:"#A9C7E8", soft:"#E8F1FA"},
+    greet: {label:"인사",   main:"#D98CA6", deep:"#B05C7B", border:"#EBB6C8", soft:"#FBEAEF"}
+  };
+
+  // w: 표시용 한자/가나, f: 후리가나, m: 한국어 뜻, p: 한국어 발음, c: 카테고리, img: 그림 파일, a: 음성 입력(히라가나)
+  var CARDS = [
+    {w:"学校",               f:"がっこう",       m:"학교",          p:"갓코오",             c:"noun",  img:"01_school",     a:"がっこう"},
+    {w:"友達",               f:"ともだち",       m:"친구",          p:"토모다치",           c:"noun",  img:"02_friends",    a:"ともだち"},
+    {w:"本",                 f:"ほん",           m:"책",            p:"혼",                 c:"noun",  img:"03_book",       a:"ほん"},
+    {w:"水",                 f:"みず",           m:"물",            p:"미즈",               c:"noun",  img:"04_water",      a:"みず"},
+    {w:"時間",               f:"じかん",         m:"시간",          p:"지칸",               c:"noun",  img:"05_time",       a:"じかん"},
+    {w:"食べる",             f:"たべる",         m:"먹다",          p:"타베루",             c:"verb",  img:"06_eat",        a:"たべる"},
+    {w:"行く",               f:"いく",           m:"가다",          p:"이쿠",               c:"verb",  img:"07_go",         a:"いく"},
+    {w:"見る",               f:"みる",           m:"보다",          p:"미루",               c:"verb",  img:"08_see",        a:"みる"},
+    {w:"大きい",             f:"おおきい",       m:"크다",          p:"오오키이",           c:"adj",   img:"09_big",        a:"おおきい"},
+    {w:"好き",               f:"すき",           m:"좋아하다",      p:"스키",               c:"adj",   img:"10_like",       a:"すき"},
+    {w:"ありがとうございます", f:null,           m:"고맙습니다",    p:"아리가토오 고자이마스", c:"greet", img:"11_thankyou",   a:"ありがとうございます"},
+    {w:"おやすみなさい",      f:null,           m:"잘 자요",       p:"오야스미나사이",     c:"greet", img:"12_goodnight",  a:"おやすみなさい"},
+    {w:"飲む",               f:"のむ",           m:"마시다",        p:"노무",               c:"verb",  img:"13_drink",      a:"のむ"},
+    {w:"寝る",               f:"ねる",           m:"자다",          p:"네루",               c:"verb",  img:"14_sleep",      a:"ねる"},
+    {w:"聞く",               f:"きく",           m:"듣다",          p:"키쿠",               c:"verb",  img:"15_listen",     a:"きく"},
+    {w:"話す",               f:"はなす",         m:"말하다",        p:"하나스",             c:"verb",  img:"16_speak",      a:"はなす"},
+    {w:"買う",               f:"かう",           m:"사다",          p:"카우",               c:"verb",  img:"17_buy",        a:"かう"},
+    {w:"家",                 f:"いえ",           m:"집",            p:"이에",               c:"noun",  img:"18_house",      a:"いえ"},
+    {w:"先生",               f:"せんせい",       m:"선생님",        p:"센세이",             c:"noun",  img:"19_teacher",    a:"せんせい"},
+    {w:"今日",               f:"きょう",         m:"오늘",          p:"쿄오",               c:"noun",  img:"20_today",      a:"きょう"},
+    {w:"明日",               f:"あした",         m:"내일",          p:"아시타",             c:"noun",  img:"21_tomorrow",   a:"あした"},
+    {w:"小さい",             f:"ちいさい",       m:"작다",          p:"치이사이",           c:"adj",   img:"22_small",      a:"ちいさい"},
+    {w:"こんばんは",          f:null,           m:"안녕하세요(저녁)", p:"콘반와",           c:"greet", img:"23_goodevening", a:"こんばんは"},
+    {w:"元気です",            f:"げんきです",     m:"잘 지내요",     p:"겐키데스",           c:"greet", img:"24_fine",       a:"げんきです"}
+  ];
+  var N = CARDS.length;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var gridView = $("gridView"), cardView = $("cardView"), grid = $("grid"), card = $("card");
+  var badge = $("badge"), catLabel = $("catLabel"), illo = $("illo"), furi = $("furi"),
+      word = $("word"), meaning = $("meaning"), pron = $("pron"), curNum = $("curNum");
+  var playBtn = $("playBtn"), slowBtn = $("slowBtn"), playTxt = $("playTxt"),
+      prevBtn = $("prevBtn"), nextBtn = $("nextBtn"), listLink = $("listLink");
+
+  function pad2(n){ return (n < 9 ? "0" : "") + (n + 1); }
+  function audioPath(i){ return "audio/" + pad2(i) + ".mp3"; }
+
+  /* ---------------- 전체 목록 그리기 ---------------- */
+  function buildGrid(){
+    var html = "";
+    for (var i = 0; i < N; i++){
+      var c = CARDS[i], k = CATS[c.c];
+      var longCls = c.w.length >= 6 ? " long" : "";
+      html += '<a class="mini" href="?w=' + pad2(i) + '" data-i="' + i + '" style="--main:' + k.main + ';--deep:' + k.deep + ';--border:' + k.border + ';--soft:' + k.soft + '">' +
+        '<span class="mBadge">' + pad2(i) + '</span>' +
+        '<span class="mCat">' + k.label + '</span>' +
+        '<span class="mPlay" aria-hidden="true">🔊</span>' +
+        '<img src="img/' + c.img + '.webp" alt="" loading="lazy" decoding="async">' +
+        '<span class="mFuri">' + (c.f || "") + '</span>' +
+        '<span class="mWord' + longCls + '">' + c.w + '</span>' +
+        '<span class="mMean">' + c.m + '</span>' +
+        '<span class="mPron">' + c.p + '</span>' +
+        '</a>';
+    }
+    grid.innerHTML = html;
+    grid.addEventListener("click", function(e){
+      var a = e.target.closest ? e.target.closest("a.mini") : null;
+      if (!a) return;
+      e.preventDefault();
+      go(parseInt(a.getAttribute("data-i"), 10), true);
+    });
+  }
+
+  /* ---------------- 오디오 ---------------- */
+  var audio = new Audio();
+  audio.preload = "auto";
+  var playToken = 0, playingBtn = null, nudgeTimer = null;
+
+  function clearPlaying(){
+    playBtn.classList.remove("playing");
+    slowBtn.classList.remove("playing");
+    playTxt.textContent = "발음 듣기";
+    playingBtn = null;
+  }
+  function markPlaying(btn){
+    clearPlaying();
+    playingBtn = btn;
+    btn.classList.add("playing");
+    if (btn === playBtn) playTxt.textContent = "재생 중…";
+  }
+  audio.addEventListener("ended", clearPlaying);
+  audio.addEventListener("pause", function(){ if (audio.ended) clearPlaying(); });
+
+  function attemptPlay(rate, btn, silent){
+    var token = ++playToken;
+    try { audio.pause(); } catch(e){}
+    try {
+      audio.preservesPitch = true;
+      audio.mozPreservesPitch = true;
+      audio.webkitPreservesPitch = true;
+    } catch(e){}
+    audio.playbackRate = rate;
+    try { if (audio.readyState > 0) audio.currentTime = 0; } catch(e){}
+    var p;
+    try { p = audio.play(); } catch(e){ p = null; }
+    if (p && typeof p.then === "function"){
+      p.then(function(){
+        if (token === playToken) markPlaying(btn);
+      }).catch(function(){
+        if (token !== playToken) return;
+        clearPlaying();
+        if (!silent) nudge();
+      });
+    } else if (p !== null){
+      markPlaying(btn);
+    } else if (!silent){
+      nudge();
+    }
+  }
+
+  // 자동 재생이 막혔을 때: 큰 재생 버튼을 살짝 흔들어 "여기를 누르세요" 신호
+  function nudge(){
+    playBtn.classList.remove("nudge");
+    void playBtn.offsetWidth;
+    playBtn.classList.add("nudge");
+    clearTimeout(nudgeTimer);
+    nudgeTimer = setTimeout(function(){ playBtn.classList.remove("nudge"); }, 2600);
+  }
+
+  function loadAudio(i){
+    audio.src = audioPath(i);
+    try { audio.load(); } catch(e){}
+  }
+
+  /* ---------------- 카드 1장 그리기 ---------------- */
+  var cur = -1;
+
+  function fitWord(){
+    word.style.fontSize = "";
+    var avail = card.clientWidth - 40;
+    var size = Math.min(98, Math.max(56, Math.round(avail * 0.36)));
+    word.style.fontSize = size + "px";
+    var guard = 0;
+    while (word.getBoundingClientRect().width > avail && size > 22 && guard < 60){
+      size -= 2;
+      word.style.fontSize = size + "px";
+      guard++;
+    }
+  }
+
+  function fillCard(i){
+    var c = CARDS[i], k = CATS[c.c];
+    badge.textContent = pad2(i);
+    catLabel.textContent = k.label;
+    badge.style.background = k.main;
+    catLabel.style.color = k.deep;
+    illo.src = "img/" + c.img + ".webp";
+    illo.alt = c.m + " 그림";
+    furi.innerHTML = c.f || "";
+    word.textContent = c.w;
+    meaning.textContent = c.m;
+    pron.textContent = c.p;
+    curNum.textContent = pad2(i);
+    card.style.setProperty("--main", k.main);
+    card.style.setProperty("--deep", k.deep);
+    card.style.setProperty("--border", k.border);
+    card.style.setProperty("--soft", k.soft);
+    cardView.style.setProperty("--main", k.main);
+    cardView.style.setProperty("--deep", k.deep);
+    cardView.style.setProperty("--border", k.border);
+    cardView.style.setProperty("--soft", k.soft);
+    prevBtn.disabled = (i === 0);
+    nextBtn.disabled = (i === N - 1);
+    fitWord();
+  }
+
+  /* ---------------- 라우팅 ---------------- */
+  function parseW(){
+    var w = new URLSearchParams(location.search).get("w");
+    if (!w) return null;
+    var n = parseInt(w, 10);
+    if (!isFinite(n) || n < 1 || n > N) return null;
+    return n - 1;
+  }
+  function urlFor(i){
+    return i === null ? location.pathname : (location.pathname + "?w=" + pad2(i));
+  }
+
+  function render(i, opts){
+    opts = opts || {};
+    clearPlaying();
+    playToken++;
+    try { audio.pause(); } catch(e){}
+
+    if (i === null){
+      cur = -1;
+      cardView.hidden = true;
+      gridView.hidden = false;
+      document.title = "일본어 기초 단어 카드 24 · 발음 듣기";
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    cur = i;
+    gridView.hidden = true;
+    cardView.hidden = false;
+    fillCard(i);
+    loadAudio(i);
+    var c = CARDS[i];
+    document.title = c.w + "(" + c.m + ") · 일본어 카드";
+
+    if (opts.autoplay){
+      attemptPlay(1.0, playBtn, !opts.gesture);
+    }
+  }
+
+  function go(i, autoplay){
+    if (i === null){
+      history.pushState({w:null}, "", urlFor(null));
+      render(null);
+      return;
+    }
+    if (i < 0 || i >= N) return;
+    history.pushState({w:i}, "", urlFor(i));
+    render(i, {autoplay: !!autoplay, gesture: true});
+  }
+
+  window.addEventListener("popstate", function(){
+    render(parseW(), {autoplay:false});
+  });
+
+  /* ---------------- 이벤트 ---------------- */
+  playBtn.addEventListener("click", function(){
+    playBtn.classList.remove("nudge");
+    attemptPlay(1.0, playBtn, false);
+  });
+  slowBtn.addEventListener("click", function(){
+    attemptPlay(0.75, slowBtn, false);
+  });
+  prevBtn.addEventListener("click", function(){ if (cur > 0) go(cur - 1, true); });
+  nextBtn.addEventListener("click", function(){ if (cur < N - 1) go(cur + 1, true); });
+  listLink.addEventListener("click", function(e){
+    e.preventDefault();
+    go(null);
+  });
+
+  // 좌우로 쓸어 넘기기
+  var tx = 0, ty = 0;
+  card.addEventListener("touchstart", function(e){
+    var t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY;
+  }, {passive:true});
+  card.addEventListener("touchend", function(e){
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6){
+      if (dx < 0 && cur < N - 1) go(cur + 1, true);
+      else if (dx > 0 && cur > 0) go(cur - 1, true);
+    }
+  }, {passive:true});
+
+  // 키보드 (데스크톱·태블릿) 좌우 화살표
+  window.addEventListener("keydown", function(e){
+    if (cur < 0) return;
+    if (e.key === "ArrowLeft" && cur > 0) go(cur - 1, true);
+    else if (e.key === "ArrowRight" && cur < N - 1) go(cur + 1, true);
+    else if (e.key === " "){ e.preventDefault(); attemptPlay(1.0, playBtn, false); }
+  });
+
+  // 화면 크기가 바뀌면 일본어 글자 크기 다시 맞춤
+  var rz;
+  window.addEventListener("resize", function(){
+    if (cur < 0) return;
+    clearTimeout(rz);
+    rz = setTimeout(fitWord, 120);
+  });
+  window.addEventListener("orientationchange", function(){
+    if (cur >= 0) setTimeout(fitWord, 250);
+  });
+
+  /* ---------------- 시작 ---------------- */
+  buildGrid();
+  var start = parseW();
+  if (start === null){
+    render(null);
+  } else {
+    // QR로 바로 열었을 때: 자동 재생 시도 (모바일 정책상 막히면 버튼이 흔들리며 안내)
+    render(start, {autoplay:true, gesture:false});
+    if (history.state === null) history.replaceState({w:start}, "", location.href);
+  }
+})();
+</script>
+</body>
+</html>
