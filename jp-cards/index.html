@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="일본어 카드">
-<meta name="description" content="일본어 기초 단어 카드 24장. 카드를 누르거나 카드의 QR 코드를 찍으면 그 단어의 일본어 발음을 바로 들을 수 있어요.">
+<meta name="description" content="일본어 기초 단어 카드 34장. 카드를 누르거나 카드의 QR 코드를 찍으면 그 단어의 일본어 발음을 바로 들을 수 있어요.">
 <title>일본어 기초 단어 카드 · 발음 듣기</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FBF7EC'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%94%8A%3C/text%3E%3C/svg%3E">
 <style>
@@ -126,19 +126,19 @@ a{color:inherit}
 <!-- ============ 전체 목록 ============ -->
 <div id="gridView" hidden>
   <header class="listHead">
-    <div class="kicker">🔊 일본어 기초 단어 · 24장</div>
+    <div class="kicker">🔊 일본어 기초 단어 · 34장</div>
     <h1>카드를 누르면 발음을 들려줘요</h1>
     <p>종이 카드의 QR 코드를 찍어도 바로 열려요.</p>
   </header>
-  <main class="grid" id="grid" aria-label="일본어 단어 카드 24장"></main>
-  <p class="foot">일본어 기초 단어 카드 24 · 서유진 말하기 독서 교육원</p>
+  <main class="grid" id="grid" aria-label="일본어 단어 카드 34장"></main>
+  <p class="foot">일본어 기초 단어 카드 34 · 서유진 말하기 독서 교육원</p>
 </div>
 
 <!-- ============ 카드 1장 ============ -->
 <div id="cardView" hidden>
   <header class="topbar">
     <a class="chip" id="listLink" href="./" aria-label="전체 목록 보기">☰ 전체 목록</a>
-    <div class="counter"><b id="curNum">01</b> / 24</div>
+    <div class="counter"><b id="curNum">01</b> / 34</div>
   </header>
 
   <main class="card" id="card" aria-live="polite">
@@ -204,7 +204,17 @@ a{color:inherit}
     {w:"明日",               f:"あした",         m:"내일",          p:"아시타",             c:"noun",  img:"21_tomorrow",   a:"あした"},
     {w:"小さい",             f:"ちいさい",       m:"작다",          p:"치이사이",           c:"adj",   img:"22_small",      a:"ちいさい"},
     {w:"こんばんは",          f:null,           m:"안녕하세요(저녁)", p:"콘반와",           c:"greet", img:"23_goodevening", a:"こんばんは"},
-    {w:"元気です",            f:"げんきです",     m:"잘 지내요",     p:"겐키데스",           c:"greet", img:"24_fine",       a:"げんきです"}
+    {w:"元気です",            f:"げんきです",     m:"잘 지내요",     p:"겐키데스",           c:"greet", img:"24_fine",       a:"げんきです"},
+    {w:"書く",               f:"かく",           m:"쓰다",          p:"카쿠",               c:"verb",  img:"25_write",      a:"かく"},
+    {w:"読む",               f:"よむ",           m:"읽다",          p:"요무",               c:"verb",  img:"26_read",       a:"よむ"},
+    {w:"立つ",               f:"たつ",           m:"서다",          p:"타츠",               c:"verb",  img:"27_stand",      a:"たつ"},
+    {w:"座る",               f:"すわる",         m:"앉다",          p:"스와루",             c:"verb",  img:"28_sit",        a:"すわる"},
+    {w:"歩く",               f:"あるく",         m:"걷다",          p:"아루쿠",             c:"verb",  img:"29_walk",       a:"あるく"},
+    {w:"朝",                 f:"あさ",           m:"아침",          p:"아사",               c:"noun",  img:"30_morning",    a:"あさ"},
+    {w:"夜",                 f:"よる",           m:"밤",            p:"요루",               c:"noun",  img:"31_night",      a:"よる"},
+    {w:"部屋",               f:"へや",           m:"방",            p:"헤야",               c:"noun",  img:"32_room",       a:"へや"},
+    {w:"名前",               f:"なまえ",         m:"이름",          p:"나마에",             c:"noun",  img:"33_name",       a:"なまえ"},
+    {w:"新しい",             f:"あたらしい",     m:"새롭다",        p:"아타라시이",         c:"adj",   img:"34_new",        a:"あたらしい"}
   ];
   var N = CARDS.length;
 
@@ -369,7 +379,7 @@ a{color:inherit}
       cur = -1;
       cardView.hidden = true;
       gridView.hidden = false;
-      document.title = "일본어 기초 단어 카드 24 · 발음 듣기";
+      document.title = "일본어 기초 단어 카드 34 · 발음 듣기";
       window.scrollTo(0, 0);
       return;
     }
